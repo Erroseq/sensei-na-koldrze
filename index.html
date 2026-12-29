@@ -1,0 +1,41 @@
+<!doctype html><html lang="pl"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sensei na kołdrze</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff8eb;color:#322342;font:17px/1.5 system-ui}main{width:min(980px,92%);margin:auto}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:24px 0;font-weight:850}small{font:bold 13px system-ui;letter-spacing:1px}article{display:grid;grid-template-columns:46% 54%;border:3px solid;border-radius:30px;overflow:hidden;background:white;box-shadow:0 6px #322342}aside{background:#c9bbff;display:grid;align-content:center;text-align:center;padding:24px}svg{width:100%;margin:auto}section{padding:clamp(22px,4vw,48px);align-self:center}h1{font-size:clamp(32px,4vw,51px);line-height:1.04;letter-spacing:-2px;margin:18px 0}button{font:inherit;font-weight:750;border:2px solid #322342;border-radius:15px;background:white;color:inherit;padding:12px 18px;cursor:pointer;box-shadow:0 3px #322342}button:hover{background:#ffdf91}button:active{transform:translateY(2px);box-shadow:none}.go{background:#ff977c;width:100%;margin-top:14px}.tag{background:#ffe490;border:2px solid;border-radius:40px;padding:5px 13px}b{color:#6948ae}nav{margin:12px 0 24px}i{height:9px;background:#e6ddeb;flex:1;border-radius:10px}.done{background:#7854c4}footer{margin:24px 0;font-size:14px}footer button{border:0;background:none;box-shadow:none;padding:6px}aside strong{font-size:20px}p{margin:14px 0}.answer{display:block;width:100%;margin:12px 0;text-align:left}#msg{font-size:15px;font-weight:650}button:disabled{opacity:.55;cursor:default}@media(max-width:700px){article{display:block}aside{padding:8px}svg{height:160px}aside strong{font-size:15px}header{padding:14px 0;font-size:15px}nav{gap:5px;margin:4px 0 14px}section{padding:22px}h1{margin:12px 0}body{font-size:16px}}
+</style><main><header><span>✿　Sensei na kołdrze</span><small class=tag>A0 – A1</small></header><nav></nav><article><aside>
+<svg viewBox="0 0 400 340" role="img" aria-label="Rudy kot pod kołdrą z widokiem na górę Fuji">
+<defs><clipPath id="w"><circle cx="200" cy="151" r="137"/></clipPath><pattern id="flowers" width="54" height="48" patternUnits="userSpaceOnUse"><path d="M20 17q-20-18 0-8q10-19 8 1q20-5 3 8q9 18-8 5q-17 13-9-4" fill="#ffb6a2"/></pattern></defs>
+<g clip-path="url(#w)"><rect width="400" height="320" fill="#ffe8bb"/><circle cx="253" cy="91" r="49" fill="#ff765e"/><path d="M0 213L172 69L365 222" fill="#8275bc"/><path d="M112 119L172 69L234 118L198 108L188 123L163 106L141 122L138 111" fill="white"/><path d="M0 141Q90 121 187 179Q302 111 400 141V320H0" fill="#544481"/><path d="M100 0V260M300 0V260M0 133H400" stroke="#382749" stroke-width="6"/></g>
+<g stroke="#322342" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="200" cy="151" r="137" fill="none"/>
+<path d="M45 279Q-5 186 63 190L328 186Q395 189 353 276Z" fill="#fffdf3"/>
+<path d="M92 218Q87 182 109 121Q114 111 157 150Q192 140 226 149Q270 109 274 126L289 202Q307 275 193 270Q94 271 92 218" fill="#ffb467"/>
+<path d="M167 150l5 18m18-20v17m20-17-4 18M131 201q11 11 23 0m72 0q11 11 23 0M177 215q7 10 14 0q7 10 14 0" fill="none"/>
+<path d="M187 208h8l-4 5Z"/><path d="M116 220h16m117 0h16" stroke="#fa796d" stroke-width="10"/>
+<path id="q" d="M28 310Q22 225 110 236Q190 249 289 228Q371 218 377 310Z" fill="#fc786c"/><use href="#q" fill="url(#flowers)"/>
+<path d="M119 240q19-39 44 0q0 26-44 0M225 239q18-42 44-5q0 25-44 5" fill="#fff3da"/></g>
+<g fill="#382749" font-family="Georgia" font-weight="bold"><text x="304" y="166" font-size="26">z</text><text x="327" y="141" font-size="34">Z</text><text x="355" y="107" font-size="42">Z</text></g></svg><strong id="cat"></strong></aside><section aria-live="polite"></section></article><footer><span id="status"></span><button onclick="show(0)">Od początku</button></footer></main>
+<script>
+const data=[
+['こんにちは','konnichiwa','Dzień dobry','Na powitanie w ciągu dnia. Końcowe は czytasz tu „wa”.','O, jednak nie śpisz!'],
+['ありがとう','arigatō','Dziękuję','Tak podziękujesz znajomej osobie. Kreska nad ō oznacza dłuższe „o”.','Za herbatę do łóżka.'],
+['はい','hai','Tak','Ktoś pyta, czy masz ochotę na herbatę. Odpowiedz krótko.','A do tego ciastko?'],
+['いいえ','iie','Nie','Przeciągnij „i”, a potem dodaj „e”.','Wstajemy o szóstej?'],
+['眠いです','nemui desu','Chce mi się spać','Nemui znaczy „senny” lub „senna”. Desu nadaje wypowiedzi grzeczny ton.','Diagnoza potwierdzona.'],
+['おやすみ','oyasumi','Dobranoc','Tak pożegnasz się wieczorem z kimś bliskim przed snem.','Wreszcie mój ulubiony zwrot.']]
+const $=s=>document.querySelector(s),box=$('section'),go=(s,n)=>'<button class="go" onclick="show('+n+')">'+s+'</button>'
+let score=0,miss=false
+function say(i){try{let u=new SpeechSynthesisUtterance(data[i][0]);u.lang='ja-JP';u.rate=.8;u.onerror=e=>{if(e.error!='canceled'&&$('#msg'))$('#msg').textContent='Odsłuch wymaga japońskiego głosu w urządzeniu.'};speechSynthesis.cancel();speechSynthesis.speak(u)}catch{$('#msg').textContent='Brak syntezy mowy. Skorzystaj z zapisu łacińskiego.'}}
+function show(n){
+miss=false;if(!n)score=0
+$('nav').innerHTML=Array.from({length:12},(_,i)=>'<i class="'+(i<n?'done':'')+'"></i>').join('')
+$('#status').textContent=n==0?'6 zwrotów • 6 pytań • ok. 5 min':n<7?'Lekcja '+n+' z 6':n<13?'Quiz '+(n-6)+' z 6':'Kurs ukończony'
+let cat=$('#cat')
+if(!n){cat.textContent='Mochi • twój sensei od drzemek';box.innerHTML='<small>MINIKURS JAPOŃSKIEGO</small><h1>Japoński bez wychodzenia<br>spod kołdry</h1><p>„Leżę na łóżku. Uczę się japońskiego. Sporo już umiem.”</p><p><b>No to sprawdźmy.</b> Na początek sześć zwrotów od zera. Możesz zostać w piżamie.</p>'+go('Zaczynam na leżąco',1);return}
+if(n==13){cat.textContent='Podpisano łapą • Mochi';box.innerHTML='<small>DYPLOM AKADEMII DRZEMKI</small><h1>Sporo już umiem!</h1><p>Za pierwszym razem trafiłaś <b>'+score+'/6</b>. Po poprawkach znasz odpowiedzi na wszystkie pytania.</p><p>Zdobywasz tytuł <b>Mistrzyni Japońskiego w Pozycji Poziomej</b>. Możesz już oficjalnie powiedzieć dobranoc i odłożyć telefon.</p>'+go('Jeszcze jedna runda',0);return}
+let i=n<=6?n-1:[4,0,3,1,5,2][n-7],d=data[i]
+cat.textContent=n<=6?d[4]:'Łapy na kołdrę. Bez ściągania.'
+box.innerHTML='<small>'+(n<=6?'POWTÓRZ NA GŁOS':'CO TO ZNACZY?')+'</small><h1 lang="ja">'+d[0]+'</h1><b>'+d[1]+'</b>　<button onclick="say('+i+')">▷ Posłuchaj</button><div id="msg"></div>'+(n<=6?'<h2>'+d[2]+'</h2><p>'+d[3]+'</p>'+(n>1?go('Wróć',n-1):'')+go(n==6?'Czas na quiz':'Dalej',n+1):[0,1,2].map(k=>{let j=(i+k+6-n%3)%6;return '<button class="answer" onclick="check(this,'+j+','+i+','+n+')">'+data[j][2]+'</button>'}).join(''))
+}
+function check(el,j,i,n){if(i!=j){miss=true;el.disabled=true;$('#msg').textContent='Jeszcze raz! „'+data[j][2]+'” to '+data[j][1]+'.';return}
+if(!miss)score++;document.querySelectorAll('.answer').forEach(e=>e.disabled=true);el.style.background='#a6ebc6';el.style.opacity=1;$('#msg').textContent='Brawo! '+data[i][1]+' = '+data[i][2]+'.';box.insertAdjacentHTML('beforeend',go(n==12?'Odbieram dyplom':'Dalej',n+1))}
+show(0)
+</script></html>
